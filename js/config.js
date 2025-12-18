@@ -6,7 +6,7 @@ const CONFIG = {
   RPC_URL: "https://sepolia.infura.io/v3/YOUR_INFURA_KEY",
 
   // Smart Contract (placeholder - replace with actual deployed contract)
-  NFT_CONTRACT_ADDRESS: "0x0000000000000000000000000000000000000000",
+  NFT_CONTRACT_ADDRESS: null, // Set to null for demo to avoid burn address
 
   // Costs
   STARTER_MINT_COST: "0.001", // ETH
