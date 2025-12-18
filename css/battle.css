@@ -1,0 +1,487 @@
+/* ===== BATTLE SETUP ===== */
+.battle-setup {
+  min-height: 100vh;
+  background: var(--bg-dark);
+}
+
+.setup-header {
+  padding: var(--spacing-lg);
+  background: var(--bg-medium);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+}
+
+.setup-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: var(--spacing-xl);
+  display: flex;
+  gap: var(--spacing-xl);
+}
+
+.active-pokemon-card {
+  flex: 1;
+  background: var(--bg-medium);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+  text-align: center;
+}
+
+.pokemon-battle-preview {
+  background: var(--bg-light);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+  margin-top: var(--spacing-md);
+}
+
+.pokemon-battle-preview img {
+  width: 150px;
+  height: 150px;
+  margin: 0 auto;
+  image-rendering: pixelated;
+}
+
+.battle-options {
+  flex: 1;
+  background: var(--bg-medium);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+}
+
+.option-group {
+  margin-bottom: var(--spacing-lg);
+}
+
+.option-group label {
+  display: block;
+  margin-bottom: var(--spacing-sm);
+  font-weight: 600;
+}
+
+.opponent-selector {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.opponent-selector button {
+  width: 40px;
+  height: 40px;
+  background: var(--bg-light);
+  color: var(--text-primary);
+  border-radius: var(--radius-md);
+  font-size: 1.5rem;
+}
+
+.opponent-selector button:hover {
+  background: var(--primary);
+}
+
+.opponent-selector input {
+  width: 80px;
+  height: 40px;
+  text-align: center;
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  border-radius: var(--radius-md);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.option-hint {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-top: var(--spacing-xs);
+}
+
+.rewards-preview {
+  background: var(--bg-light);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+.rewards-preview h3 {
+  margin-bottom: var(--spacing-sm);
+  font-size: 1rem;
+}
+
+.reward-item {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--spacing-xs) 0;
+  font-size: 0.9rem;
+}
+
+/* ===== BATTLE ARENA ===== */
+.battle-arena {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #87ceeb 0%, #98fb98 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+.battle-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+}
+
+.round-indicator {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.score-display {
+  font-size: 1rem;
+}
+
+.battle-field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--spacing-xl);
+  position: relative;
+}
+
+.opponent-side {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-lg);
+  padding-left: 50%;
+}
+
+.player-side {
+  display: flex;
+  align-items: flex-end;
+  flex-direction: row-reverse;
+  gap: var(--spacing-lg);
+  padding-right: 50%;
+}
+
+.pokemon-battle-sprite {
+  position: relative;
+}
+
+.pokemon-battle-sprite img {
+  width: 150px;
+  height: 150px;
+  image-rendering: pixelated;
+}
+
+.pokemon-battle-sprite.shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-10px);
+  }
+  40%,
+  80% {
+    transform: translateX(10px);
+  }
+}
+
+.pokemon-battle-sprite.attack {
+  animation: attack 0.3s ease-in-out;
+}
+
+@keyframes attack {
+  0% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(30px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.pokemon-battle-sprite.faint {
+  animation: faint 1s ease forwards;
+}
+
+@keyframes faint {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+}
+
+.health-bar-container {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  min-width: 200px;
+  box-shadow: var(--shadow-md);
+}
+
+.health-bar-container .pokemon-name {
+  font-weight: 600;
+  text-transform: capitalize;
+  color: #333;
+}
+
+.health-bar-container .pokemon-level {
+  font-size: 0.85rem;
+  color: #666;
+  margin-bottom: var(--spacing-xs);
+}
+
+.health-bar-container .health-bar {
+  margin-bottom: var(--spacing-xs);
+}
+
+.health-bar-container .health-text {
+  font-size: 0.8rem;
+  text-align: right;
+  color: #333;
+}
+
+/* ===== BATTLE DIALOGUE ===== */
+.battle-dialogue-box {
+  background: white;
+  border: 4px solid #333;
+  border-radius: var(--radius-md);
+  padding: var(--spacing-lg);
+  margin: var(--spacing-md) var(--spacing-lg);
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+}
+
+#dialogue-text {
+  color: #333;
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+/* ===== BATTLE MENU ===== */
+.battle-menu {
+  background: #333;
+  padding: var(--spacing-md);
+  display: flex;
+  justify-content: center;
+}
+
+.menu-main {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-sm);
+  max-width: 400px;
+}
+
+.menu-btn {
+  padding: var(--spacing-md) var(--spacing-xl);
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+}
+
+.menu-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.fight-btn {
+  background: var(--type-fighting);
+  color: white;
+}
+
+.fight-btn:hover:not(:disabled) {
+  background: #a02820;
+}
+
+.bag-btn {
+  background: var(--type-grass);
+  color: white;
+}
+
+.pokemon-btn {
+  background: var(--type-water);
+  color: white;
+}
+
+.run-btn {
+  background: var(--type-normal);
+  color: #333;
+}
+
+.run-btn:hover:not(:disabled) {
+  background: #909068;
+}
+
+.menu-moves {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-sm);
+  max-width: 500px;
+}
+
+.move-btn {
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  color: white;
+  font-weight: 600;
+  text-transform: capitalize;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.move-btn .move-name {
+  font-size: 1rem;
+}
+
+.move-btn .move-pp {
+  font-size: 0.75rem;
+  opacity: 0.8;
+  margin-top: 2px;
+}
+
+.move-btn .move-power {
+  font-size: 0.7rem;
+  opacity: 0.7;
+}
+
+.back-to-menu-btn {
+  grid-column: 1 / -1;
+  background: var(--bg-light);
+  color: white;
+}
+
+/* ===== BATTLE RESULTS ===== */
+.battle-results {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.results-card {
+  background: var(--bg-medium);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-xxl);
+  text-align: center;
+  max-width: 500px;
+  width: 90%;
+}
+
+.results-card h1 {
+  margin-bottom: var(--spacing-xl);
+  font-size: 2rem;
+}
+
+.results-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-xl);
+}
+
+.result-item {
+  background: var(--bg-light);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+}
+
+.result-item.highlight {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+}
+
+.result-label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.result-item.highlight .result-label {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.result-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.level-up-notification {
+  background: var(--success);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--spacing-lg);
+  animation: bounce 0.5s ease;
+}
+
+.level-up-notification span {
+  font-size: 2rem;
+}
+
+.achievements-earned {
+  background: var(--bg-light);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+.achievements-earned h3 {
+  margin-bottom: var(--spacing-sm);
+}
+
+.results-actions {
+  display: flex;
+  gap: var(--spacing-md);
+  justify-content: center;
+}
+
+/* ===== RESPONSIVE BATTLE ===== */
+@media (max-width: 768px) {
+  .setup-content {
+    flex-direction: column;
+  }
+
+  .opponent-side,
+  .player-side {
+    padding: 0;
+    justify-content: center;
+  }
+
+  .pokemon-battle-sprite img {
+    width: 100px;
+    height: 100px;
+  }
+
+  .health-bar-container {
+    min-width: 150px;
+  }
+
+  .menu-main,
+  .menu-moves {
+    max-width: 100%;
+    width: 100%;
+  }
+}

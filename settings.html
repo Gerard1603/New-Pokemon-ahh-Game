@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PokeChain Arena - Settings</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+  </head>
+  <body class="settings-page">
+    <header class="main-header">
+      <div class="header-left">
+        <a href="landing.html" class="back-btn">← Back</a>
+        <h1>⚙️ Settings</h1>
+      </div>
+    </header>
+
+    <main class="settings-main">
+      <section class="settings-section">
+        <h2>Audio</h2>
+        <div class="setting-item">
+          <div class="setting-info">
+            <label>Background Music</label>
+            <p>Toggle background music on/off</p>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="music-toggle" />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="setting-item">
+          <div class="setting-info">
+            <label>Sound Effects</label>
+            <p>Toggle battle and UI sounds</p>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="sfx-toggle" />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="setting-item">
+          <div class="setting-info">
+            <label>Volume</label>
+            <p>Adjust master volume</p>
+          </div>
+          <input type="range" id="volume-slider" min="0" max="100" value="50" />
+          <span id="volume-value">50%</span>
+        </div>
+      </section>
+
+      <section class="settings-section">
+        <h2>Display</h2>
+        <div class="setting-item">
+          <div class="setting-info">
+            <label>Battle Speed</label>
+            <p>Adjust animation speed in battles</p>
+          </div>
+          <select id="battle-speed">
+            <option value="slow">Slow</option>
+            <option value="normal" selected>Normal</option>
+            <option value="fast">Fast</option>
+          </select>
+        </div>
+        <div class="setting-item">
+          <div class="setting-info">
+            <label>Text Speed</label>
+            <p>Adjust dialogue text speed</p>
+          </div>
+          <select id="text-speed">
+            <option value="slow">Slow</option>
+            <option value="normal" selected>Normal</option>
+            <option value="fast">Fast</option>
+            <option value="instant">Instant</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="settings-section">
+        <h2>Account</h2>
+        <div class="setting-item">
+          <div class="setting-info">
+            <label>Connected Wallet</label>
+            <p id="connected-wallet">Not connected</p>
+          </div>
+        </div>
+        <div class="setting-item">
+          <div class="setting-info">
+            <label>Network</label>
+            <p id="connected-network">Sepolia Testnet</p>
+          </div>
+        </div>
+        <button id="disconnect-btn" class="btn btn-danger">
+          Disconnect Wallet & Logout
+        </button>
+      </section>
+
+      <section class="settings-section">
+        <h2>Data</h2>
+        <div class="setting-item">
+          <div class="setting-info">
+            <label>Export Save Data</label>
+            <p>Download your game data as JSON</p>
+          </div>
+          <button id="export-data-btn" class="btn btn-secondary">Export</button>
+        </div>
+        <div class="setting-item danger">
+          <div class="setting-info">
+            <label>Reset Game Data</label>
+            <p>
+              Delete all local game progress (NFTs are preserved on blockchain)
+            </p>
+          </div>
+          <button id="reset-data-btn" class="btn btn-danger">Reset</button>
+        </div>
+      </section>
+    </main>
+
+    <div id="confirm-modal" class="modal hidden">
+      <div class="modal-content modal-small">
+        <h3 id="confirm-title">Confirm</h3>
+        <p id="confirm-message"></p>
+        <div class="confirm-actions">
+          <button id="confirm-yes" class="btn btn-danger">Yes</button>
+          <button id="confirm-no" class="btn btn-secondary">No</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/settings.js"></script>
+  </body>
+</html>

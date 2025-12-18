@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PokeChain Arena - Login</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+  </head>
+  <body class="login-page">
+    <div class="login-container">
+      <div class="login-card">
+        <div class="logo-container">
+          <div class="pokeball-logo">
+            <div class="pokeball-top"></div>
+            <div class="pokeball-center"></div>
+            <div class="pokeball-bottom"></div>
+          </div>
+          <h1 class="game-title">PokeChain Arena</h1>
+          <p class="game-subtitle">Catch. Battle. Own.</p>
+        </div>
+
+        <div class="login-content">
+          <div id="connection-status" class="status-box">
+            <span class="status-dot disconnected"></span>
+            <span class="status-text">Wallet Not Connected</span>
+          </div>
+
+          <div id="network-warning" class="warning-box hidden">
+            <span class="warning-icon">⚠️</span>
+            <span>Please switch to Sepolia Testnet</span>
+            <button id="switch-network-btn" class="btn btn-small">
+              Switch Network
+            </button>
+          </div>
+
+          <button id="connect-wallet-btn" class="btn btn-primary btn-large">
+            <span class="btn-icon">🦊</span>
+            Connect with MetaMask
+          </button>
+
+          <div id="wallet-info" class="wallet-info hidden">
+            <p class="wallet-address"></p>
+            <p class="wallet-balance"></p>
+          </div>
+
+          <button id="enter-game-btn" class="btn btn-success btn-large hidden">
+            Enter Arena
+          </button>
+        </div>
+
+        <div class="login-footer">
+          <p>Built on Sepolia Testnet</p>
+          <p>Powered by PokeAPI</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="loading-overlay" class="loading-overlay hidden">
+      <div class="spinner"></div>
+      <p class="loading-text">Connecting...</p>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        Auth.init();
+      });
+    </script>
+  </body>
+</html>

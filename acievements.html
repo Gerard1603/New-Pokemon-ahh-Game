@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PokeChain Arena - Achievements</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+  </head>
+  <body class="achievements-page">
+    <header class="main-header">
+      <div class="header-left">
+        <a href="landing.html" class="back-btn">← Back</a>
+        <h1>🏆 Achievements</h1>
+      </div>
+      <div class="header-right">
+        <div class="achievement-progress">
+          <span id="unlocked-count">0</span> /
+          <span id="total-count">0</span> Unlocked
+        </div>
+      </div>
+    </header>
+
+    <main class="achievements-main">
+      <div class="achievements-grid" id="achievements-grid">
+        <!-- Populated by JS -->
+      </div>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/achievements.js"></script>
+  </body>
+</html>

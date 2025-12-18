@@ -1,0 +1,632 @@
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  transition: all var(--transition-fast);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-small {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: 0.8rem;
+}
+
+.btn-large {
+  padding: var(--spacing-md) var(--spacing-xl);
+  font-size: 1.1rem;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+  background: var(--bg-light);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+  background: var(--secondary);
+}
+
+.btn-success {
+  background: var(--success);
+  color: white;
+}
+
+.btn-success:hover {
+  background: #43a047;
+  transform: translateY(-2px);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: white;
+}
+
+.btn-danger:hover {
+  background: #d32f2f;
+}
+
+.btn-icon {
+  font-size: 1.2rem;
+}
+
+/* ===== CARDS ===== */
+.pokemon-card {
+  background: var(--bg-medium);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: all var(--transition-normal);
+  cursor: pointer;
+}
+
+.pokemon-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.pokemon-card-image {
+  background: var(--bg-light);
+  padding: var(--spacing-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 120px;
+}
+
+.pokemon-card-image img {
+  width: 96px;
+  height: 96px;
+  image-rendering: pixelated;
+}
+
+.pokemon-card-content {
+  padding: var(--spacing-md);
+}
+
+.pokemon-card-name {
+  font-weight: 600;
+  text-transform: capitalize;
+  margin-bottom: var(--spacing-xs);
+}
+
+.pokemon-card-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.pokemon-card-price {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--spacing-sm);
+  padding-top: var(--spacing-sm);
+  border-top: 1px solid var(--bg-light);
+  font-size: 0.85rem;
+}
+
+.price-coins {
+  color: #ffd700;
+}
+
+.price-eth {
+  color: #627eea;
+}
+
+/* ===== BADGES ===== */
+.rarity-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.rarity-badge.common {
+  background: var(--rarity-common);
+  color: white;
+}
+
+.rarity-badge.rare {
+  background: var(--rarity-rare);
+  color: white;
+}
+
+.rarity-badge.epic {
+  background: var(--rarity-epic);
+  color: white;
+}
+
+.rarity-badge.legendary {
+  background: var(--rarity-legendary);
+  color: white;
+  animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow: 0 0 5px var(--rarity-legendary);
+  }
+  50% {
+    box-shadow: 0 0 20px var(--rarity-legendary);
+  }
+}
+
+.nft-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: var(--radius-full);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: white;
+}
+
+.type-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  color: white;
+}
+
+.type-normal {
+  background: var(--type-normal);
+}
+.type-fire {
+  background: var(--type-fire);
+}
+.type-water {
+  background: var(--type-water);
+}
+.type-grass {
+  background: var(--type-grass);
+}
+.type-electric {
+  background: var(--type-electric);
+  color: #333;
+}
+.type-ice {
+  background: var(--type-ice);
+  color: #333;
+}
+.type-fighting {
+  background: var(--type-fighting);
+}
+.type-poison {
+  background: var(--type-poison);
+}
+.type-ground {
+  background: var(--type-ground);
+  color: #333;
+}
+.type-flying {
+  background: var(--type-flying);
+}
+.type-psychic {
+  background: var(--type-psychic);
+}
+.type-bug {
+  background: var(--type-bug);
+}
+.type-rock {
+  background: var(--type-rock);
+}
+.type-ghost {
+  background: var(--type-ghost);
+}
+.type-dragon {
+  background: var(--type-dragon);
+}
+.type-dark {
+  background: var(--type-dark);
+}
+.type-steel {
+  background: var(--type-steel);
+  color: #333;
+}
+.type-fairy {
+  background: var(--type-fairy);
+}
+
+/* ===== MODAL ===== */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: var(--spacing-lg);
+}
+
+.modal-content {
+  background: var(--bg-medium);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+  max-width: 500px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.modal-content.modal-large {
+  max-width: 800px;
+}
+
+.modal-content.modal-small {
+  max-width: 400px;
+  text-align: center;
+}
+
+.modal-close {
+  position: absolute;
+  top: var(--spacing-md);
+  right: var(--spacing-md);
+  background: none;
+  color: var(--text-secondary);
+  font-size: 1.5rem;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  transition: all var(--transition-fast);
+}
+
+.modal-close:hover {
+  background: var(--bg-light);
+  color: var(--text-primary);
+}
+
+.modal h2 {
+  margin-bottom: var(--spacing-lg);
+}
+
+/* ===== TOGGLE SWITCH ===== */
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 28px;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--bg-light);
+  transition: 0.3s;
+  border-radius: var(--radius-full);
+}
+
+.toggle-slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  transition: 0.3s;
+  border-radius: 50%;
+}
+
+.toggle-switch input:checked + .toggle-slider {
+  background-color: var(--primary);
+}
+
+.toggle-switch input:checked + .toggle-slider:before {
+  transform: translateX(22px);
+}
+
+/* ===== HEALTH BAR ===== */
+.health-bar {
+  width: 100%;
+  height: 12px;
+  background: var(--bg-dark);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  border: 2px solid #333;
+}
+
+.health-fill {
+  height: 100%;
+  background: linear-gradient(to bottom, #7fff00, #32cd32);
+  transition: width 0.5s ease;
+  border-radius: var(--radius-full);
+}
+
+.health-fill.medium {
+  background: linear-gradient(to bottom, #ffd700, #ffa500);
+}
+
+.health-fill.low {
+  background: linear-gradient(to bottom, #ff6b6b, #ff4444);
+  animation: pulse-health 0.5s ease-in-out infinite;
+}
+
+@keyframes pulse-health {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* ===== XP BAR ===== */
+.xp-bar {
+  width: 100%;
+  height: 8px;
+  background: var(--bg-dark);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.xp-fill {
+  height: 100%;
+  background: linear-gradient(to right, #667eea, #764ba2);
+  transition: width 0.5s ease;
+}
+
+/* ===== STAT BARS ===== */
+.stat-bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.stat-bar-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.stat-bar-label {
+  width: 80px;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.stat-bar-track {
+  flex: 1;
+  height: 10px;
+  background: var(--bg-dark);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.stat-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 0.5s ease;
+}
+
+.stat-bar-fill.hp {
+  background: #ff5555;
+}
+.stat-bar-fill.attack {
+  background: #f08030;
+}
+.stat-bar-fill.defense {
+  background: #f8d030;
+}
+.stat-bar-fill.sp-attack {
+  background: #6890f0;
+}
+.stat-bar-fill.sp-defense {
+  background: #78c850;
+}
+.stat-bar-fill.speed {
+  background: #f85888;
+}
+
+.stat-bar-value {
+  width: 40px;
+  text-align: right;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ===== ACHIEVEMENT CARD ===== */
+.achievement-card {
+  background: var(--bg-medium);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  transition: all var(--transition-normal);
+}
+
+.achievement-card.locked {
+  opacity: 0.5;
+  filter: grayscale(100%);
+}
+
+.achievement-card.unlocked {
+  border: 2px solid var(--success);
+}
+
+.achievement-icon {
+  font-size: 2.5rem;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-light);
+  border-radius: var(--radius-lg);
+}
+
+.achievement-info h4 {
+  margin-bottom: var(--spacing-xs);
+}
+
+.achievement-info p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.achievement-reward {
+  margin-top: var(--spacing-sm);
+  font-size: 0.8rem;
+  color: var(--warning);
+}
+
+/* ===== COLLECTION CARD ===== */
+.collection-pokemon-card {
+  background: var(--bg-medium);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  position: relative;
+}
+
+.collection-pokemon-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.collection-pokemon-card.active {
+  border: 3px solid var(--primary);
+}
+
+.collection-pokemon-card.active::after {
+  content: "⭐ Active";
+  position: absolute;
+  top: var(--spacing-sm);
+  right: var(--spacing-sm);
+  background: var(--primary);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+/* ===== CONFIRM MODAL ===== */
+.confirm-actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-lg);
+}
+
+/* ===== PURCHASE MODAL ===== */
+.purchase-layout {
+  display: flex;
+  gap: var(--spacing-xl);
+  margin-bottom: var(--spacing-xl);
+}
+
+.pokemon-preview {
+  flex: 0 0 200px;
+  text-align: center;
+}
+
+.pokemon-preview img {
+  width: 150px;
+  height: 150px;
+  image-rendering: pixelated;
+  margin: 0 auto;
+}
+
+.pokemon-details {
+  flex: 1;
+}
+
+.purchase-actions {
+  display: flex;
+  gap: var(--spacing-md);
+  justify-content: center;
+}
+
+.purchase-actions .btn {
+  flex-direction: column;
+  padding: var(--spacing-md) var(--spacing-xl);
+}
+
+.price-tag {
+  font-size: 0.9rem;
+  margin-top: var(--spacing-xs);
+}
+
+.price-tag.coins {
+  color: #ffd700;
+}
+
+.price-tag.eth {
+  color: #627eea;
+}
+
+/* ===== MOVES LIST ===== */
+.moves-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-sm);
+}
+
+.move-item {
+  background: var(--bg-light);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  text-transform: capitalize;
+}
+
+/* ===== VOLUME SLIDER ===== */
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 150px;
+  height: 8px;
+  background: var(--bg-light);
+  border-radius: var(--radius-full);
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  background: var(--primary);
+  border-radius: 50%;
+  cursor: pointer;
+}

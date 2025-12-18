@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PokeChain Arena - Battle</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/battle.css" />
+  </head>
+  <body class="battle-page">
+    <div id="battle-setup" class="battle-setup">
+      <header class="setup-header">
+        <a href="landing.html" class="back-btn">← Back</a>
+        <h1>⚔️ Battle Arena</h1>
+      </header>
+
+      <div class="setup-content">
+        <div class="active-pokemon-card">
+          <h2>Your Active Pokémon</h2>
+          <div id="player-pokemon-preview" class="pokemon-battle-preview">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="battle-options">
+          <h2>Battle Setup</h2>
+          <div class="option-group">
+            <label>Number of AI Opponents</label>
+            <div class="opponent-selector">
+              <button class="decrement">-</button>
+              <input
+                type="number"
+                id="opponent-count"
+                value="3"
+                min="1"
+                max="10"
+              />
+              <button class="increment">+</button>
+            </div>
+            <p class="option-hint">More opponents = more rewards!</p>
+          </div>
+
+          <div class="rewards-preview">
+            <h3>Potential Rewards</h3>
+            <div class="reward-item">
+              <span>🪙 Coins:</span>
+              <span id="potential-coins">30 - 150</span>
+            </div>
+            <div class="reward-item">
+              <span>⭐ XP:</span>
+              <span id="potential-xp">50 - 250</span>
+            </div>
+          </div>
+
+          <button id="start-battle-btn" class="btn btn-primary btn-large">
+            Start Round-Robin Battle!
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="battle-arena" class="battle-arena hidden">
+      <div class="battle-header">
+        <div class="round-indicator">
+          Round <span id="current-round">1</span> of
+          <span id="total-rounds">3</span>
+        </div>
+        <div class="score-display">
+          Wins: <span id="wins-count">0</span> | Losses:
+          <span id="losses-count">0</span>
+        </div>
+      </div>
+
+      <div class="battle-field">
+        <div class="opponent-side">
+          <div class="pokemon-battle-sprite" id="opponent-sprite">
+            <!-- Populated by JS -->
+          </div>
+          <div class="health-bar-container">
+            <div class="pokemon-name" id="opponent-name">???</div>
+            <div class="pokemon-level" id="opponent-level">Lv. ?</div>
+            <div class="health-bar">
+              <div class="health-fill" id="opponent-health"></div>
+            </div>
+            <div class="health-text" id="opponent-health-text">???/???</div>
+          </div>
+        </div>
+
+        <div class="player-side">
+          <div class="pokemon-battle-sprite" id="player-sprite">
+            <!-- Populated by JS -->
+          </div>
+          <div class="health-bar-container">
+            <div class="pokemon-name" id="player-name">???</div>
+            <div class="pokemon-level" id="player-level">Lv. ?</div>
+            <div class="health-bar">
+              <div class="health-fill" id="player-health"></div>
+            </div>
+            <div class="health-text" id="player-health-text">???/???</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="battle-dialogue-box" id="dialogue-box">
+        <p id="dialogue-text">What will you do?</p>
+      </div>
+
+      <div class="battle-menu" id="battle-menu">
+        <div class="menu-main" id="menu-main">
+          <button class="menu-btn fight-btn" data-action="fight">FIGHT</button>
+          <button class="menu-btn bag-btn" data-action="bag" disabled>
+            BAG
+          </button>
+          <button class="menu-btn pokemon-btn" data-action="pokemon" disabled>
+            POKéMON
+          </button>
+          <button class="menu-btn run-btn" data-action="run">RUN</button>
+        </div>
+        <div class="menu-moves hidden" id="menu-moves">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <div id="battle-results" class="battle-results hidden">
+      <div class="results-card">
+        <h1 id="results-title">Battle Complete!</h1>
+        <div class="results-stats">
+          <div class="result-item">
+            <span class="result-label">Battles Won</span>
+            <span class="result-value" id="final-wins">0</span>
+          </div>
+          <div class="result-item">
+            <span class="result-label">Battles Lost</span>
+            <span class="result-value" id="final-losses">0</span>
+          </div>
+          <div class="result-item highlight">
+            <span class="result-label">Coins Earned</span>
+            <span class="result-value" id="coins-earned">0</span>
+          </div>
+          <div class="result-item highlight">
+            <span class="result-label">XP Gained</span>
+            <span class="result-value" id="xp-earned">0</span>
+          </div>
+        </div>
+        <div class="level-up-notification hidden" id="level-up">
+          <span>🎉</span>
+          <p>Your Pokémon leveled up!</p>
+        </div>
+        <div class="achievements-earned hidden" id="achievements-earned">
+          <h3>Achievements Unlocked!</h3>
+          <div class="achievement-list" id="new-achievements"></div>
+        </div>
+        <div class="results-actions">
+          <button id="battle-again-btn" class="btn btn-primary">
+            Battle Again
+          </button>
+          <a href="landing.html" class="btn btn-secondary">Return Home</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="loading-overlay" class="loading-overlay hidden">
+      <div class="spinner"></div>
+      <p class="loading-text">Loading battle...</p>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/api/pokeapi.js"></script>
+    <script src="js/battle/battleEngine.js"></script>
+    <script src="js/battle/ai.js"></script>
+    <script src="js/battle/dialogue.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", async () => {
+        if (!(await Auth.checkAuth())) {
+          window.location.href = "index.html";
+          return;
+        }
+        await GameState.load();
+
+        if (!GameState.hasStarterPokemon()) {
+          window.location.href = "landing.html";
+          return;
+        }
+
+        BattleEngine.init();
+      });
+    </script>
+  </body>
+</html>

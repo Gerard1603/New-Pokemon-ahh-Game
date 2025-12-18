@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PokeChain Arena - Marketplace</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+  </head>
+  <body class="marketplace-page">
+    <header class="main-header">
+      <div class="header-left">
+        <a href="landing.html" class="back-btn">← Back</a>
+        <h1>Marketplace</h1>
+      </div>
+      <div class="header-right">
+        <div class="coins-display">
+          <span class="coin-icon">🪙</span>
+          <span id="coin-balance">0</span>
+        </div>
+        <div class="wallet-display">
+          <span class="wallet-icon">👛</span>
+          <span id="wallet-short"></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="marketplace-main">
+      <aside class="filters-sidebar">
+        <h3>Filters</h3>
+
+        <div class="filter-group">
+          <label>Rarity</label>
+          <select id="filter-rarity">
+            <option value="all">All Rarities</option>
+            <option value="common">Common</option>
+            <option value="rare">Rare</option>
+            <option value="epic">Epic</option>
+            <option value="legendary">Legendary</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label>Type</label>
+          <select id="filter-type">
+            <option value="all">All Types</option>
+            <option value="fire">Fire</option>
+            <option value="water">Water</option>
+            <option value="grass">Grass</option>
+            <option value="electric">Electric</option>
+            <option value="psychic">Psychic</option>
+            <option value="fighting">Fighting</option>
+            <option value="ghost">Ghost</option>
+            <option value="dragon">Dragon</option>
+            <option value="normal">Normal</option>
+            <option value="flying">Flying</option>
+            <option value="poison">Poison</option>
+            <option value="ground">Ground</option>
+            <option value="rock">Rock</option>
+            <option value="bug">Bug</option>
+            <option value="ice">Ice</option>
+            <option value="steel">Steel</option>
+            <option value="dark">Dark</option>
+            <option value="fairy">Fairy</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label>Level Range</label>
+          <div class="level-inputs">
+            <input
+              type="number"
+              id="filter-level-min"
+              placeholder="Min"
+              min="1"
+              max="100"
+            />
+            <span>-</span>
+            <input
+              type="number"
+              id="filter-level-max"
+              placeholder="Max"
+              min="1"
+              max="100"
+            />
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label>Purchase Type</label>
+          <select id="filter-purchase">
+            <option value="all">All</option>
+            <option value="nft">NFT (ETH)</option>
+            <option value="coins">Coins</option>
+          </select>
+        </div>
+
+        <button id="apply-filters" class="btn btn-primary">
+          Apply Filters
+        </button>
+        <button id="reset-filters" class="btn btn-secondary">Reset</button>
+      </aside>
+
+      <section class="marketplace-content">
+        <div class="marketplace-header">
+          <div class="search-box">
+            <input
+              type="text"
+              id="search-pokemon"
+              placeholder="Search Pokémon..."
+            />
+            <button id="search-btn">🔍</button>
+          </div>
+          <div class="sort-options">
+            <label>Sort by:</label>
+            <select id="sort-by">
+              <option value="id">Pokédex #</option>
+              <option value="name">Name</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="level">Level</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pokemon-grid" id="pokemon-grid">
+          <div class="loading-grid">
+            <div class="spinner"></div>
+            <p>Loading Pokémon...</p>
+          </div>
+        </div>
+
+        <div class="pagination" id="pagination">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+    </main>
+
+    <div id="purchase-modal" class="modal hidden">
+      <div class="modal-content modal-large">
+        <button class="modal-close">&times;</button>
+        <div class="purchase-layout">
+          <div class="pokemon-preview" id="modal-pokemon-preview">
+            <!-- Populated by JS -->
+          </div>
+          <div class="pokemon-details" id="modal-pokemon-details">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+        <div class="purchase-actions">
+          <button id="buy-coins-btn" class="btn btn-secondary">
+            Buy with Coins
+            <span class="price-tag coins" id="coins-price"></span>
+          </button>
+          <button id="buy-nft-btn" class="btn btn-primary">
+            Mint as NFT
+            <span class="price-tag eth" id="eth-price"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="loading-overlay" class="loading-overlay hidden">
+      <div class="spinner"></div>
+      <p class="loading-text">Processing...</p>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/api/pokeapi.js"></script>
+    <script src="js/blockchain/nft.js"></script>
+    <script src="js/marketplace.js"></script>
+  </body>
+</html>

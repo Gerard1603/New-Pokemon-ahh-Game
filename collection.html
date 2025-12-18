@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PokeChain Arena - Collection</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+  </head>
+  <body class="collection-page">
+    <header class="main-header">
+      <div class="header-left">
+        <a href="landing.html" class="back-btn">← Back</a>
+        <h1>🎒 My Collection</h1>
+      </div>
+      <div class="header-right">
+        <div class="collection-stats">
+          <span id="pokemon-count">0</span> Pokémon
+        </div>
+      </div>
+    </header>
+
+    <main class="collection-main">
+      <aside class="collection-sidebar">
+        <div class="filter-group">
+          <label>Filter by Type</label>
+          <select id="filter-type">
+            <option value="all">All Types</option>
+            <option value="fire">Fire</option>
+            <option value="water">Water</option>
+            <option value="grass">Grass</option>
+            <option value="electric">Electric</option>
+            <option value="psychic">Psychic</option>
+            <option value="normal">Normal</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Filter by Status</label>
+          <select id="filter-status">
+            <option value="all">All</option>
+            <option value="nft">NFT Only</option>
+            <option value="regular">Regular Only</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Sort by</label>
+          <select id="sort-by">
+            <option value="recent">Recently Added</option>
+            <option value="level">Level</option>
+            <option value="name">Name</option>
+            <option value="rarity">Rarity</option>
+          </select>
+        </div>
+      </aside>
+
+      <section class="collection-content">
+        <div class="pokemon-collection-grid" id="collection-grid">
+          <!-- Populated by JS -->
+        </div>
+        <div class="empty-collection hidden" id="empty-message">
+          <p>No Pokémon found!</p>
+          <a href="marketplace.html" class="btn btn-primary"
+            >Visit Marketplace</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <div id="pokemon-detail-modal" class="modal hidden">
+      <div class="modal-content modal-large">
+        <button class="modal-close">&times;</button>
+        <div class="detail-layout">
+          <div class="detail-left">
+            <div class="pokemon-detail-sprite" id="detail-sprite"></div>
+            <div class="pokemon-badges">
+              <span class="rarity-badge" id="detail-rarity"></span>
+              <span class="nft-badge hidden" id="detail-nft">NFT</span>
+            </div>
+          </div>
+          <div class="detail-right">
+            <h2 id="detail-name"></h2>
+            <div class="detail-types" id="detail-types"></div>
+
+            <div class="level-section">
+              <span class="level-label"
+                >Level <span id="detail-level"></span
+              ></span>
+              <div class="xp-bar">
+                <div class="xp-fill" id="detail-xp"></div>
+              </div>
+              <span class="xp-text" id="detail-xp-text"></span>
+            </div>
+
+            <div class="stats-section">
+              <h3>Stats</h3>
+              <div class="stat-bars" id="detail-stats"></div>
+            </div>
+
+            <div class="moves-section">
+              <h3>Moves</h3>
+              <div class="moves-list" id="detail-moves"></div>
+            </div>
+          </div>
+        </div>
+        <div class="detail-actions">
+          <button id="set-active-btn" class="btn btn-primary">
+            Set as Active
+          </button>
+          <button id="release-btn" class="btn btn-danger">Release</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="confirm-modal" class="modal hidden">
+      <div class="modal-content modal-small">
+        <h3 id="confirm-title">Confirm Action</h3>
+        <p id="confirm-message"></p>
+        <div class="confirm-actions">
+          <button id="confirm-yes" class="btn btn-danger">Yes</button>
+          <button id="confirm-no" class="btn btn-secondary">No</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/api/pokeapi.js"></script>
+    <script src="js/collection.js"></script>
+  </body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PokeChain Arena - Dashboard</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+  </head>
+  <body class="dashboard-page">
+    <header class="main-header">
+      <div class="header-left">
+        <div class="mini-pokeball"></div>
+        <h1>PokeChain Arena</h1>
+      </div>
+      <div class="header-right">
+        <div class="coins-display">
+          <span class="coin-icon">🪙</span>
+          <span id="coin-balance">0</span>
+        </div>
+        <div class="wallet-display">
+          <span class="wallet-icon">👛</span>
+          <span id="wallet-short"></span>
+        </div>
+        <a href="settings.html" class="settings-btn">⚙️</a>
+      </div>
+    </header>
+
+    <main class="dashboard-main">
+      <section class="profile-section">
+        <div class="profile-card">
+          <div class="active-pokemon-display" id="active-pokemon">
+            <div class="no-pokemon">
+              <p>No Active Pokémon</p>
+              <p class="hint">Mint a starter to begin!</p>
+            </div>
+          </div>
+          <div class="player-stats">
+            <h2 id="player-name">Trainer</h2>
+            <div class="stat-row">
+              <span>Battles Won:</span>
+              <span id="battles-won">0</span>
+            </div>
+            <div class="stat-row">
+              <span>Pokémon Owned:</span>
+              <span id="pokemon-owned">0</span>
+            </div>
+            <div class="stat-row">
+              <span>Achievements:</span>
+              <span id="achievements-count">0</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="starter-section hidden" id="starter-section">
+        <div class="starter-card">
+          <h2>🌟 Choose Your Starter Pokémon!</h2>
+          <p>Mint your first Pokémon NFT to enter the Battle Arena</p>
+          <div class="starter-options" id="starter-options">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <nav class="game-navigation">
+        <a href="marketplace.html" class="nav-card">
+          <div class="nav-icon">🛒</div>
+          <h3>Marketplace</h3>
+          <p>Buy new Pokémon</p>
+        </a>
+        <a href="battle.html" class="nav-card" id="battle-nav">
+          <div class="nav-icon">⚔️</div>
+          <h3>Battle Arena</h3>
+          <p>Fight AI opponents</p>
+          <div class="lock-overlay hidden" id="battle-lock">
+            <span>🔒</span>
+            <p>Mint a Pokémon first!</p>
+          </div>
+        </a>
+        <a href="collection.html" class="nav-card">
+          <div class="nav-icon">🎒</div>
+          <h3>Collection</h3>
+          <p>View your Pokémon</p>
+        </a>
+        <a href="achievements.html" class="nav-card">
+          <div class="nav-icon">🏆</div>
+          <h3>Achievements</h3>
+          <p>Track your progress</p>
+        </a>
+      </nav>
+    </main>
+
+    <div id="mint-modal" class="modal hidden">
+      <div class="modal-content">
+        <button class="modal-close">&times;</button>
+        <h2>Mint Starter Pokémon</h2>
+        <div class="mint-pokemon-preview" id="mint-preview"></div>
+        <div class="mint-info">
+          <p>Cost: <span class="eth-cost">0.001 ETH</span></p>
+          <p class="mint-note">This will be minted as an NFT on Sepolia</p>
+        </div>
+        <button id="confirm-mint-btn" class="btn btn-primary">
+          Confirm Mint
+        </button>
+      </div>
+    </div>
+
+    <div id="loading-overlay" class="loading-overlay hidden">
+      <div class="spinner"></div>
+      <p class="loading-text">Loading...</p>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/api/pokeapi.js"></script>
+    <script src="js/blockchain/nft.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", async () => {
+        if (!(await Auth.checkAuth())) {
+          window.location.href = "index.html";
+          return;
+        }
+        await GameState.load();
+        initDashboard();
+      });
+
+      async function initDashboard() {
+        updateUI();
+
+        if (!GameState.hasStarterPokemon()) {
+          await showStarterSelection();
+        }
+      }
+
+      function updateUI() {
+        document.getElementById("coin-balance").textContent =
+          GameState.data.coins;
+        document.getElementById("wallet-short").textContent =
+          GameState.data.walletAddress.slice(0, 6) +
+          "..." +
+          GameState.data.walletAddress.slice(-4);
+        document.getElementById("battles-won").textContent =
+          GameState.data.battlesWon;
+        document.getElementById("pokemon-owned").textContent =
+          GameState.data.pokemon.length;
+        document.getElementById("achievements-count").textContent =
+          GameState.data.achievements.filter((a) => a.unlocked).length;
+
+        const activePokemon = GameState.getActivePokemon();
+        const activeDisplay = document.getElementById("active-pokemon");
+
+        if (activePokemon) {
+          activeDisplay.innerHTML = `
+                    <img src="${activePokemon.sprite}" alt="${
+            activePokemon.name
+          }" class="pokemon-sprite-large">
+                    <h3>${activePokemon.name}</h3>
+                    <p class="pokemon-level">Lv. ${activePokemon.level}</p>
+                    <div class="rarity-badge ${activePokemon.rarity}">${
+            activePokemon.rarity
+          }</div>
+                    ${
+                      activePokemon.isNFT
+                        ? '<div class="nft-badge">NFT</div>'
+                        : ""
+                    }
+                `;
+          document.getElementById("battle-lock").classList.add("hidden");
+          document.getElementById("battle-nav").classList.remove("locked");
+        } else {
+          document.getElementById("battle-lock").classList.remove("hidden");
+          document.getElementById("battle-nav").classList.add("locked");
+        }
+      }
+
+      async function showStarterSelection() {
+        const section = document.getElementById("starter-section");
+        const options = document.getElementById("starter-options");
+        section.classList.remove("hidden");
+
+        const starters = [
+          { id: 1, name: "Bulbasaur" },
+          { id: 4, name: "Charmander" },
+          { id: 7, name: "Squirtle" },
+        ];
+
+        options.innerHTML =
+          '<div class="loading-starters">Loading starters...</div>';
+
+        try {
+          const starterData = await Promise.all(
+            starters.map((s) => PokeAPI.getPokemon(s.id))
+          );
+
+          options.innerHTML = starterData
+            .map(
+              (pokemon) => `
+                    <div class="starter-option" data-id="${pokemon.id}">
+                        <img src="${pokemon.sprite}" alt="${pokemon.name}">
+                        <h4>${pokemon.name}</h4>
+                        <p class="type-badge type-${pokemon.types[0]}">${pokemon.types[0]}</p>
+                        <div class="starter-stats">
+                            <span>HP: ${pokemon.stats.hp}</span>
+                            <span>ATK: ${pokemon.stats.attack}</span>
+                        </div>
+                        <button class="btn btn-primary mint-starter-btn" data-id="${pokemon.id}">
+                            Mint (0.001 ETH)
+                        </button>
+                    </div>
+                `
+            )
+            .join("");
+
+          document.querySelectorAll(".mint-starter-btn").forEach((btn) => {
+            btn.addEventListener("click", (e) => {
+              const pokemonId = parseInt(e.target.dataset.id);
+              openMintModal(pokemonId);
+            });
+          });
+        } catch (error) {
+          options.innerHTML =
+            '<p class="error">Failed to load starters. Please refresh.</p>';
+        }
+      }
+
+      async function openMintModal(pokemonId) {
+        const modal = document.getElementById("mint-modal");
+        const preview = document.getElementById("mint-preview");
+
+        const pokemon = await PokeAPI.getPokemon(pokemonId);
+
+        preview.innerHTML = `
+                <img src="${pokemon.sprite}" alt="${pokemon.name}">
+                <h3>${pokemon.name}</h3>
+                <p>Type: ${pokemon.types.join(", ")}</p>
+            `;
+
+        modal.classList.remove("hidden");
+
+        document.getElementById("confirm-mint-btn").onclick = async () => {
+          await mintStarterPokemon(pokemon);
+        };
+
+        document.querySelector(".modal-close").onclick = () => {
+          modal.classList.add("hidden");
+        };
+      }
+
+      async function mintStarterPokemon(pokemon) {
+        const loading = document.getElementById("loading-overlay");
+        loading.classList.remove("hidden");
+        loading.querySelector(".loading-text").textContent =
+          "Minting your Pokémon...";
+
+        try {
+          const result = await NFT.mintPokemon(
+            pokemon,
+            CONFIG.STARTER_MINT_COST
+          );
+
+          if (result.success) {
+            const newPokemon = {
+              ...pokemon,
+              uniqueId: Date.now(),
+              level: 5,
+              xp: 0,
+              isNFT: true,
+              tokenId: result.tokenId,
+              rarity: "common",
+            };
+
+            GameState.addPokemon(newPokemon);
+            GameState.setActivePokemon(newPokemon.uniqueId);
+            GameState.unlockAchievement("first_nft");
+            await GameState.save();
+
+            document.getElementById("mint-modal").classList.add("hidden");
+            document.getElementById("starter-section").classList.add("hidden");
+            updateUI();
+
+            showNotification(
+              `${pokemon.name} has been minted and set as your active Pokémon!`,
+              "success"
+            );
+          }
+        } catch (error) {
+          showNotification("Minting failed: " + error.message, "error");
+        } finally {
+          loading.classList.add("hidden");
+        }
+      }
+
+      function showNotification(message, type) {
+        const notification = document.createElement("div");
+        notification.className = `notification ${type}`;
+        notification.textContent = message;
+        document.body.appendChild(notification);
+
+        setTimeout(() => notification.classList.add("show"), 100);
+        setTimeout(() => {
+          notification.classList.remove("show");
+          setTimeout(() => notification.remove(), 300);
+        }, 3000);
+      }
+    </script>
+  </body>
+</html>
