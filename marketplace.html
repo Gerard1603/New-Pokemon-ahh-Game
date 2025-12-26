@@ -172,5 +172,10 @@
     <script src="js/api/pokeapi.js"></script>
     <script src="js/blockchain/nft.js"></script>
     <script src="js/marketplace.js"></script>
+    <script>
+      if (!localStorage.getItem("wallet")) {
+        window.location.href = "index.html";
+      }
+    </script>
   </body>
 </html>
